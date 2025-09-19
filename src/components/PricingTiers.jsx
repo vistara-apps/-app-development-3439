@@ -1,142 +1,142 @@
 import React from 'react';
-import { Check, Star } from 'lucide-react';
+import { Check, Zap, Crown, Building } from 'lucide-react';
 
-const PricingTiers = () => {
+const PricingTiers = ({ onSelectTier }) => {
   const tiers = [
     {
+      id: 'free',
       name: 'Free',
       price: '$0',
       period: '/month',
-      description: 'Perfect for trying out our service',
+      icon: <Zap className="h-6 w-6" />,
+      credits: '50 translations',
       features: [
-        '10 minutes of translation per month',
-        'Basic audio quality',
-        'Standard processing time',
+        'Basic audio translation',
+        'Standard audio quality',
         'Text output only',
-        'Community support',
+        'Community support'
       ],
-      buttonText: 'Get Started',
-      buttonVariant: 'outline',
+      buttonText: 'Current Plan',
+      disabled: true,
+      popular: false
     },
     {
+      id: 'pro',
       name: 'Pro',
       price: '$15',
       period: '/month',
-      description: 'Ideal for regular users and professionals',
+      icon: <Crown className="h-6 w-6" />,
+      credits: '500 translations',
       features: [
-        '500 minutes of translation per month',
-        'High-quality audio processing',
-        'Fast processing time',
-        'Text and audio output',
-        'Multi-speaker identification',
+        'Real-time translation',
+        'Enhanced audio quality',
+        'Voice synthesis',
+        'Speaker identification',
         'Priority support',
-        'Download capabilities',
+        'Download translations'
       ],
-      buttonText: 'Start Pro Trial',
-      buttonVariant: 'primary',
-      popular: true,
+      buttonText: 'Upgrade to Pro',
+      disabled: false,
+      popular: true
     },
     {
+      id: 'business',
       name: 'Business',
       price: '$50',
       period: '/month',
-      description: 'For teams and enterprise usage',
+      icon: <Building className="h-6 w-6" />,
+      credits: '2,000 translations',
       features: [
-        'Unlimited translation minutes',
-        'Premium audio quality',
-        'Real-time processing',
-        'Advanced voice synthesis',
-        'Team collaboration features',
+        'Everything in Pro',
+        'Team collaboration',
         'API access',
-        'Custom integrations',
-        '24/7 priority support',
-        'Analytics dashboard',
+        'Custom voice training',
+        'Advanced analytics',
+        'Dedicated support',
+        'Custom integrations'
       ],
-      buttonText: 'Contact Sales',
-      buttonVariant: 'primary',
-    },
+      buttonText: 'Upgrade to Business',
+      disabled: false,
+      popular: false
+    }
   ];
 
   return (
-    <div className="space-y-xl">
-      <div className="text-center space-y-lg">
-        <h1 className="text-5xl font-bold text-text-primary">
-          Choose Your Plan
-        </h1>
-        <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-          Select the perfect plan for your translation needs. 
-          Start free and upgrade as you grow.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-lg max-w-6xl mx-auto">
-        {tiers.map((tier) => (
-          <div
-            key={tier.name}
-            className={`relative bg-surface rounded-xl shadow-card border p-lg space-y-lg ${
-              tier.popular ? 'border-primary' : 'border-gray-100'
-            }`}
-          >
-            {tier.popular && (
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                <div className="bg-primary text-white px-4 py-1 rounded-full text-sm font-medium flex items-center space-x-1">
-                  <Star className="w-3 h-3" />
-                  <span>Most Popular</span>
-                </div>
-              </div>
-            )}
-
-            <div className="text-center space-y-md">
-              <h3 className="text-2xl font-semibold text-text-primary">
-                {tier.name}
-              </h3>
-              <div className="space-y-1">
-                <div className="flex items-baseline justify-center">
-                  <span className="text-5xl font-bold text-text-primary">
-                    {tier.price}
-                  </span>
-                  <span className="text-text-secondary ml-1">
-                    {tier.period}
-                  </span>
-                </div>
-                <p className="text-text-secondary text-sm">
-                  {tier.description}
-                </p>
-              </div>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {tiers.map((tier) => (
+        <div
+          key={tier.id}
+          className={`
+            relative bg-surface rounded-xl border-2 p-6 transition-all
+            ${tier.popular 
+              ? 'border-primary shadow-lg scale-105' 
+              : 'border-gray-200 hover:border-gray-300'
+            }
+          `}
+        >
+          {tier.popular && (
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+              <span className="bg-primary text-white px-4 py-1 rounded-full text-sm font-medium">
+                Most Popular
+              </span>
             </div>
+          )}
 
-            <ul className="space-y-3">
-              {tier.features.map((feature, index) => (
-                <li key={index} className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-text-primary text-sm">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              className={`w-full py-md px-lg rounded-lg font-medium transition-colors ${
-                tier.buttonVariant === 'primary'
-                  ? 'bg-primary text-white hover:bg-blue-600'
-                  : 'border border-gray-300 text-text-primary hover:bg-gray-50'
-              }`}
-            >
-              {tier.buttonText}
-            </button>
+          <div className="text-center">
+            <div className={`
+              inline-flex p-3 rounded-lg mb-4
+              ${tier.popular 
+                ? 'bg-gradient-to-r from-accent to-primary text-white' 
+                : 'bg-gray-100 text-gray-600'
+              }
+            `}>
+              {tier.icon}
+            </div>
+            
+            <h3 className="text-xl font-semibold text-text-primary mb-2">
+              {tier.name}
+            </h3>
+            
+            <div className="mb-4">
+              <span className="text-3xl font-bold text-text-primary">
+                {tier.price}
+              </span>
+              <span className="text-text-secondary">
+                {tier.period}
+              </span>
+            </div>
+            
+            <p className="text-accent font-medium mb-6">
+              {tier.credits}
+            </p>
           </div>
-        ))}
-      </div>
 
-      <div className="text-center space-y-md">
-        <p className="text-text-secondary">
-          All plans include secure processing and data privacy protection
-        </p>
-        <div className="flex items-center justify-center space-x-8 text-sm text-text-secondary">
-          <span>✓ No setup fees</span>
-          <span>✓ Cancel anytime</span>
-          <span>✓ 14-day free trial</span>
+          <ul className="space-y-3 mb-8">
+            {tier.features.map((feature, index) => (
+              <li key={index} className="flex items-center space-x-3">
+                <Check className="h-5 w-5 text-green-500 flex-shrink-0" />
+                <span className="text-text-secondary text-sm">{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            onClick={() => !tier.disabled && onSelectTier(tier.id)}
+            disabled={tier.disabled}
+            className={`
+              w-full py-3 px-4 rounded-lg font-medium transition-colors
+              ${tier.popular
+                ? 'bg-primary text-white hover:bg-blue-600'
+                : tier.disabled
+                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                : 'bg-gray-100 text-text-primary hover:bg-gray-200'
+              }
+            `}
+          >
+            {tier.buttonText}
+          </button>
         </div>
-      </div>
+      ))}
     </div>
   );
 };
